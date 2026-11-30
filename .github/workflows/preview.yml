@@ -78,7 +78,7 @@ jobs:
           VITE_FIXTURES: "1" # the Brightwater Hale seed compiled in; no API, no database
           VITE_UI_GALLERY: "1" # the /components gallery, for parity review
         run: pnpm -C apps/web exec vite build --mode fixtures
-      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+      - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
         if: steps.gate.outputs.configured == 'true'
         with:
           role-to-assume: ${{ env.PREVIEW_ROLE }}
@@ -135,7 +135,7 @@ jobs:
             echo "configured=false" >> "$GITHUB_OUTPUT"
             echo "::notice title=preview delete skipped::repository variable AWS_PREVIEW_ROLE is not set"
           fi
-      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+      - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
         if: steps.gate.outputs.configured == 'true'
         with:
           role-to-assume: ${{ env.PREVIEW_ROLE }}
