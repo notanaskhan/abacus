@@ -10,7 +10,7 @@ name: abacus
 services:
   db:
     # PostgreSQL 17 with pgvector (ADR-014)
-    image: pgvector/pgvector:0.8.7-pg17-trixie@sha256:89947206f52eac3a9df9b663df7e76987cbdc623be6576b3a524953d568700d7
+    image: pgvector/pgvector:1.0.0-pg17-trixie@sha256:5b07d56d9dff59b4dcfa6bb385f1870c9c4a2f30389bab4444e8d361e0739061
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
@@ -30,7 +30,7 @@ services:
 
   s3:
     # S3-compatible storage with Object Lock (ADR-016); MinIO's community image is no longer public
-    image: versity/versitygw:v1.11.0@sha256:8319a530d08d537426e2f855bae5280709795dc73a3f0c347973ef915d6343c5
+    image: versity/versitygw:v1.12.0@sha256:6c597c8e9f7aa4ea25ebc1c414349949d1b385a08eac84705e1ec2a876bb8158
     environment:
       ROOT_ACCESS_KEY: abacus
       ROOT_SECRET_KEY: abacuslocal
@@ -48,7 +48,7 @@ services:
 
   temporal:
     # Temporal dev server (ADR-017); UI on 8233
-    image: temporalio/temporal:1.10.0@sha256:003508da05989e7cf0d583cfce521c4bb2732e733574e3040db8f1284783baa2
+    image: temporalio/temporal:1.10.2@sha256:ab03d4a30532dab7c630599232e4c85b860e8bc874e0d3cb839855d7c373ac00
     # In-memory: workflow history is lost on restart, which is fine locally (no root, no volume).
     command: ["server", "start-dev", "--ip", "0.0.0.0"]
     ports:
