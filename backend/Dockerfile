@@ -13,7 +13,7 @@
 
 # The base image is pinned by digest (the multi-arch index), never by tag alone. Refresh it with
 # the weekly base rebuild (Q-01-T11): docker buildx imagetools inspect python:3.12-slim
-ARG PYTHON_IMAGE=python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b
+ARG PYTHON_IMAGE=python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
 # The renderer's native libraries (ADR-320, P-11-T02): WeasyPrint shapes text with Pango and
 # HarfBuzz and finds faces through fontconfig. Pinned to the versions of the digest-pinned base
 # (Debian trixie), so a render's bytes do not move under a rebuild; the weekly base refresh
